@@ -1,0 +1,22 @@
+{
+  "name": "backend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon  && npm run start",
+    "build": "tsc -b",
+    "start": "node dist/server"
+  },
+  "dependencies": {
+    "@types/express": "^5.0.3",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "node-json-db": "^2.3.1",
+    "nodemon": "^3.1.10",
+    "zod": "^4.0.17"
+  },
+  "devDependencies": {
+    "@types/node-json-db": "^0.9.3"
+  }
+}
