@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import React, { useState, useEffect } from "react"
 import { Search, Calendar, Filter } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -16,40 +16,49 @@ interface LogFiltersProps {
 }
 
 const LOG_LEVELS = [
-  { value: "error", label: "Error", color: "bg-red-500" },
-  { value: "warn", label: "Warning", color: "bg-yellow-500" },
-  { value: "info", label: "Info", color: "bg-blue-500" },
-  { value: "debug", label: "Debug", color: "bg-gray-500" },
+    { value: "error", label: "Error", color: "bg-red-500" },
+    { value: "warn", label: "Warning", color: "bg-yellow-500" },
+    { value: "info", label: "Info", color: "bg-blue-500" },
+    { value: "debug", label: "Debug", color: "bg-gray-500" },
 ]
 
-export function LogFilters({ filters, onFiltersChange }: LogFiltersProps) {
-  const [searchInput, setSearchInput] = useState(filters.search)
-
-
-  useEffect(() => {
+export default React.memo(function LogFilters({ onFiltersChange  }: LogFiltersProps) {
+    const [filters, setFilter ] = useState<LogFiltersType>({
+        search: "",
+        levels: [],
+    resourceId: "",
+    startDate: "",
+    endDate: "",
+    page :1,
+    limit : 20
+    })
+ useEffect(() => {
     const timer = setTimeout(() => {
-      onFiltersChange({ ...filters, search: searchInput })
+      onFiltersChange({ ...filters, page : 1})
     }, 1000)
-
     return () => clearTimeout(timer)
-  }, [searchInput])
+  }, [filters])
+
+
+
 
   const handleLevelToggle = (level: string) => {
     const newLevels = filters.levels.includes(level)
       ? filters.levels.filter((l) => l !== level)
       : [...filters.levels, level]
 
-    onFiltersChange({ ...filters, levels: newLevels })
+    setFilter({ ...filters, levels: newLevels })
   }
 
   const clearFilters = () => {
-    setSearchInput("")
-    onFiltersChange({
+    setFilter({
       search: "",
       levels: [],
       resourceId: "",
       startDate: "",
       endDate: "",
+      page :1,
+      limit : 20
     })
   }
 
@@ -65,8 +74,8 @@ export function LogFilters({ filters, onFiltersChange }: LogFiltersProps) {
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
             <Input
               placeholder="Search logs..."
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
+              value={filters.search}
+              onChange={(e) => setFilter({...filters, search :e.target.value})}
               className="pl-10"
             />
           </div>
@@ -75,7 +84,7 @@ export function LogFilters({ filters, onFiltersChange }: LogFiltersProps) {
             <Input
               placeholder="Resource ID"
               value={filters.resourceId}
-              onChange={(e) => onFiltersChange({ ...filters, resourceId: e.target.value })}
+              onChange={(e) => setFilter({ ...filters, resourceId: e.target.value })}
             />
           </div>
         </div>
@@ -125,7 +134,7 @@ export function LogFilters({ filters, onFiltersChange }: LogFiltersProps) {
               <Input
                 type="datetime-local"
                 value={filters.startDate}
-                onChange={(e) => onFiltersChange({ ...filters, startDate: e.target.value })}
+                onChange={(e) => setFilter({ ...filters, startDate: e.target.value })}
                 className="pl-10 w-48"
                 placeholder="Start date"
               />
@@ -135,7 +144,7 @@ export function LogFilters({ filters, onFiltersChange }: LogFiltersProps) {
               <Input
                 type="datetime-local"
                 value={filters.endDate}
-                onChange={(e) => onFiltersChange({ ...filters, endDate: e.target.value })}
+                onChange={(e) => setFilter({ ...filters, endDate: e.target.value })}
                 className="pl-10 w-48"
                 placeholder="End date"
               />
@@ -174,4 +183,4 @@ export function LogFilters({ filters, onFiltersChange }: LogFiltersProps) {
       </div>
     </Card>
   )
-}
+})

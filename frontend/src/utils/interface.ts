@@ -1,7 +1,10 @@
-import type { LogEntry } from "@/types/logs";
+import type { LogEntry, LogFilters } from "@/types/logs";
 
 export interface LogViewProps {
-  logs: LogEntry[]
+  logs: LogEntry[];
+  loading : boolean;
+  onFiltersChange : React.Dispatch<React.SetStateAction<LogFilters>>
+  onLoadingChange : (a :boolean) => void
 }
 
 export interface LogFiltersInterface {

@@ -11,5 +11,5 @@ const LEVEL_BADGE_STYLES = {
   info: "bg-blue-500 text-white",
   debug: "bg-gray-500 text-white",
 }
-const BASE_URL = "http://localhost:3000"
+const BASE_URL = import.meta.env.VITE_BACKEND_URL
 export { LEVEL_STYLES ,  LEVEL_BADGE_STYLES,BASE_URL}

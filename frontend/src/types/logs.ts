@@ -16,4 +16,6 @@ export interface LogFilters {
   resourceId: string
   startDate: string
   endDate: string
+  page: number,
+  limit: number
 }
